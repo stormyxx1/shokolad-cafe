@@ -82,7 +82,7 @@
   .gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
 
   /* ───── NAV ───── */
-  .nav{position:sticky;top:0;z-index:100;background:rgba(14,11,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-dark)}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(14,11,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-dark)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1320px;margin:0 auto;gap:24px}
   .brand{display:flex;align-items:center;gap:14px}
   .brand-mono{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px;position:relative}
@@ -114,7 +114,7 @@
   .burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
   .burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 
-  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--black);border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);padding:16px 24px 28px;flex-direction:column;gap:0;box-shadow:0 12px 40px rgba(0,0,0,.7)}
+  .mobile-menu{display:none;position:fixed;inset:72px 0 0 0;background:var(--black);z-index:49;padding:32px 24px;flex-direction:column;gap:8px;border-top:1px solid var(--line-gold);overflow-y:auto}
   .mobile-menu.open{display:flex}
   .mobile-menu a{padding:18px 4px;font-size:20px;letter-spacing:.06em;border-bottom:1px solid var(--line-dark);color:#d8cba8}
   .mobile-menu a:hover{color:var(--gold)}
@@ -333,7 +333,71 @@
   .foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--line-dark);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:#7a6f5e;text-transform:uppercase;flex-wrap:wrap;gap:12px}
   .foot-bot a:hover{color:var(--gold)}
 
-  /* Mobile */
+  /* ───── ANIMATIONS ───── */
+
+  /* Hero entrance */
+  @keyframes heroFadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+  @keyframes heroFadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes goldGlow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 40px rgba(201,162,74,.25)}}
+
+  .hero .eyebrow{animation:heroFadeIn .8s ease both;animation-delay:.1s;opacity:0}
+  .hero .h1{animation:heroFadeUp .9s cubic-bezier(.16,1,.3,1) both;animation-delay:.25s;opacity:0}
+  .hero .hero-actions{animation:heroFadeUp .8s cubic-bezier(.16,1,.3,1) both;animation-delay:.5s;opacity:0}
+  .hero .hero-band{animation:heroFadeUp .7s ease both;animation-delay:.7s;opacity:0}
+  .hero-band{transform-origin:left}
+  .gold-letter{animation:goldGlow 4s ease-in-out infinite;animation-delay:1.2s}
+
+  /* Scroll reveal base */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.visible{opacity:1;transform:none}
+  .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal-left.visible{opacity:1;transform:none}
+  .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal-right.visible{opacity:1;transform:none}
+  .reveal-scale{opacity:0;transform:scale(.96);transition:opacity .6s ease,transform .6s ease}
+  .reveal-scale.visible{opacity:1;transform:none}
+
+  /* Stagger delays */
+  .reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}
+  .reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}
+  .reveal-d5{transition-delay:.5s}
+
+  /* Gold line draw */
+  .gold-line-anim{transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+  .gold-line-anim.visible{transform:scaleX(1)}
+
+  /* Ticker pause on hover */
+  .ticker:hover .ticker-track{animation-play-state:paused}
+
+  /* Card hover lift */
+  .about-card{transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+  .about-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+  .season-card{transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+  .season-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+
+  /* Number count-up flash */
+  @keyframes numPop{0%{opacity:0;transform:scale(.7)}60%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+  .about-num.pop{animation:numPop .6s cubic-bezier(.16,1,.3,1) both}
+
+  /* Ornament line */
+  .ornament .lf,.ornament .rf{transform:scaleX(0);transform-origin:center;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+  .ornament.visible .lf{transform:scaleX(1);transform-origin:right}
+  .ornament.visible .rf{transform:scaleX(1);transform-origin:left}
+
+  /* Section number slide */
+  .section-num{overflow:hidden}
+
+  /* Smooth image placeholder shimmer */
+  @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+  .atmos-tile.image{background-size:800px 100%;animation:shimmer 2.5s infinite linear}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal,.reveal-left,.reveal-right,.reveal-scale{opacity:1;transform:none;transition:none}
+    .hero .eyebrow,.hero .h1,.hero .hero-actions,.hero .hero-band{animation:none;opacity:1}
+    .gold-letter{animation:none}
+    .ornament .lf,.ornament .rf{transform:scaleX(1);transition:none}
+  }
   @media (max-width: 980px){
     .wrap{padding:0 20px}
     .nav-inner{padding:14px 20px;gap:12px}
@@ -420,16 +484,18 @@
     </div>
     <div class="nav-cta">
       <a href="tel:+74812350611" class="nav-phone">8 (4812) 35·06·11</a>
+      <button type="button" class="btn btn-ghost" data-open-booking>Забронировать <span class="arrow" aria-hidden="true">→</span></button>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" hidden>
     <a href="#about">О нас</a>
     <a href="#menu">Меню</a>
     <a href="#contacts">Контакты</a>
     <a href="#jobs">Вакансии</a>
     <div class="mm-cta">
       <a href="tel:+74812350611" class="nav-phone">8 (4812) 35-06-11</a>
+      <button type="button" class="btn btn-primary" data-open-booking>Забронировать стол <span class="arrow" aria-hidden="true">→</span></button>
     </div>
   </div>
 </nav>
@@ -478,29 +544,29 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
-    <div class="ornament" style="margin-bottom:48px"><span class="lf"></span><span class="star">✦</span><span class="italic">место</span><span class="star">✦</span><span class="rf"></span></div>
+    <div class="ornament reveal" style="margin-bottom:48px"><span class="lf"></span><span class="star">✦</span><span class="italic">место</span><span class="star">✦</span><span class="rf"></span></div>
     <div class="section-head">
-      <div>
+      <div class="reveal">
         <div class="section-num">№ 01 — Атмосфера</div>
         <h2 class="section-title">Большие окна, тёплый свет<br>и <span class="it">европейская кухня</span><br>в самом центре Смоленска.</h2>
       </div>
-      <p class="section-aside">Уютные залы, приветливый персонал, проверенные рецепты — место, куда заходят на&nbsp;завтрак и&nbsp;остаются до&nbsp;вечера.</p>
+      <p class="section-aside reveal reveal-d2">Уютные залы, приветливый персонал, проверенные рецепты — место, куда заходят на&nbsp;завтрак и&nbsp;остаются до&nbsp;вечера.</p>
     </div>
 
     <div class="about-grid">
-      <div class="about-card">
+      <div class="about-card reveal reveal-d1">
         <div class="about-num">I.</div>
         <div class="about-h">Деловые встречи</div>
         <div class="about-p">Тихие места у&nbsp;больших окон и&nbsp;бизнес-ланч за&nbsp;490&nbsp;₽: два&nbsp;блюда и&nbsp;напиток. По&nbsp;средам — встречи бизнес-клуба.</div>
         <div class="about-meta">пн — пт · 13:00 — 15:00</div>
       </div>
-      <div class="about-card">
+      <div class="about-card reveal reveal-d2">
         <div class="about-num">II.</div>
         <div class="about-h">Романтические ужины</div>
         <div class="about-p">Авторские коктейли, лингвини вонголе, шоколадный фондан — и&nbsp;вечер, который точно запомнится. Бронь окна — за&nbsp;вами.</div>
         <div class="about-meta">по предварительной заявке</div>
       </div>
-      <div class="about-card">
+      <div class="about-card reveal reveal-d3">
         <div class="about-num">III.</div>
         <div class="about-h">Семейные праздники</div>
         <div class="about-p">Дни рождения, выпускные, годовщины. Детское меню, торт по&nbsp;заказу и&nbsp;банкетное меню — соберём вечер под&nbsp;ваш повод.</div>
@@ -514,7 +580,7 @@
 <section id="menu" class="beige-section">
   <div class="wrap">
     <div class="section-head">
-      <div>
+      <div class="reveal">
         <div class="section-num">№ 02 — Кухня</div>
         <h2 class="section-title">Европейская кухня<br>и <span class="it">авторские акценты</span><br>в каждой подаче.</h2>
       </div>
@@ -621,11 +687,11 @@
 <section id="jobs" style="background:var(--black-2);padding:130px 0">
   <div class="wrap">
     <div class="section-head">
-      <div>
+      <div class="reveal">
         <div class="section-num">№ 04 — Команда</div>
         <h2 class="section-title" style="color:var(--cream)">Работа <span class="it">у нас</span></h2>
       </div>
-      <p class="section-aside" style="color:#bcae8e">Качество, стабильность и развитие — приглашаем в нашу команду.</p>
+      <p class="section-aside reveal reveal-d2" style="color:#bcae8e">Качество, стабильность и развитие — приглашаем в нашу команду.</p>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line-gold);margin-bottom:56px">
@@ -775,8 +841,6 @@
 </div>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
   // Mobile menu (burger)
   const burger = document.querySelector('.burger');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -788,6 +852,49 @@
   }
   burger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .ornament');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        // Animate about-num when card becomes visible
+        const num = entry.target.querySelector('.about-num');
+        if(num){ num.classList.add('pop'); }
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ── Hero parallax ──
+  const hero = document.querySelector('.hero');
+  const h1 = document.querySelector('.h1');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if(y < window.innerHeight && hero){
+      hero.style.backgroundPositionY = (y * .3) + 'px';
+      if(h1) h1.style.transform = `translateY(${y * .08}px)`;
+    }
+  }, {passive: true});
+
+  // ── Gold line on section titles ──
+  document.querySelectorAll('.section-num').forEach(el => {
+    el.style.overflow = 'hidden';
+  });
+
+  // ── Stagger children inside grids ──
+  document.querySelectorAll('.about-grid, .season-grid, .atmos-grid').forEach(grid => {
+    Array.from(grid.children).forEach((child, i) => {
+      child.classList.add('reveal');
+      child.classList.add(`reveal-d${Math.min(i+1, 5)}`);
+    });
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Re-observe after adding classes
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObs.observe(el));
 
   // Tabs
   document.querySelectorAll('.tab').forEach(t => {
