@@ -82,7 +82,7 @@
   .gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
 
   /* ───── NAV ───── */
-  .nav{position:sticky;top:0;z-index:50;background:rgba(14,11,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-dark)}
+  .nav{position:sticky;top:0;z-index:100;background:rgba(14,11,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-dark)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1320px;margin:0 auto;gap:24px}
   .brand{display:flex;align-items:center;gap:14px}
   .brand-mono{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px;position:relative}
@@ -114,7 +114,7 @@
   .burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
   .burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 
-  .mobile-menu{display:none;position:fixed;inset:72px 0 0 0;background:var(--black);z-index:49;padding:32px 24px;flex-direction:column;gap:8px;border-top:1px solid var(--line-gold);overflow-y:auto}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--black);border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);padding:16px 24px 28px;flex-direction:column;gap:0;box-shadow:0 12px 40px rgba(0,0,0,.7)}
   .mobile-menu.open{display:flex}
   .mobile-menu a{padding:18px 4px;font-size:20px;letter-spacing:.06em;border-bottom:1px solid var(--line-dark);color:#d8cba8}
   .mobile-menu a:hover{color:var(--gold)}
@@ -155,8 +155,8 @@
 
   /* ───── TICKER ───── */
   .ticker{background:var(--beige);color:var(--ink);overflow:hidden;padding:22px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
-  .ticker-track{display:flex;gap:0;white-space:nowrap;animation:slide 50s linear infinite;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:34px}
-  .ticker-track span{display:flex;align-items:center;gap:60px;padding-right:60px}
+  .ticker-track{display:flex;gap:60px;white-space:nowrap;animation:slide 50s linear infinite;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:34px}
+  .ticker-track span{display:flex;align-items:center;gap:60px}
   .ticker-track .star{font-style:normal;font-family:'Marcellus',serif;color:var(--gold-deep);font-size:18px}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -333,145 +333,70 @@
   .foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--line-dark);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:#7a6f5e;text-transform:uppercase;flex-wrap:wrap;gap:12px}
   .foot-bot a:hover{color:var(--gold)}
 
-  /* ───── MOBILE ───── */
-
-  /* Tap targets */
-  a,button{-webkit-tap-highlight-color:transparent}
-  .burger{touch-action:manipulation}
-
+  /* Mobile */
   @media (max-width: 980px){
     .wrap{padding:0 20px}
     .nav-inner{padding:14px 20px;gap:12px}
     .nav-links,.nav-phone{display:none}
-    .nav-cta .btn-ghost{display:none}
     .burger{display:flex}
-
-    /* Hero */
-    .hero{padding:48px 0 72px}
-    .hero-grid{grid-template-columns:1fr;gap:36px}
-    .hero-meta{flex-direction:row;gap:24px;flex-wrap:wrap;align-items:flex-start;padding-bottom:0}
-    .since-block{flex:1;min-width:160px}
-    .lede{border-top:none;padding-top:0;flex:2;min-width:220px;font-size:20px}
-    .hero-band{flex-direction:column;align-items:flex-start;gap:14px;margin-top:48px}
+    .hero{padding:48px 0 80px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-band{flex-direction:column;align-items:flex-start;gap:14px;margin-top:56px}
     .hero-band > div{width:100%;justify-content:space-between}
-
-    /* Sections */
     section{padding:80px 0}
-    .section-head{flex-direction:column;align-items:flex-start;gap:24px;margin-bottom:48px}
-    .section-aside{max-width:100%}
-
-    /* About */
+    .section-head{flex-direction:column;align-items:flex-start;gap:36px;margin-bottom:48px}
     .about-grid{grid-template-columns:1fr}
     .about-card{border-right:none;border-bottom:1px solid var(--line-gold);min-height:auto;padding:32px 24px}
     .about-card:last-child{border-bottom:none}
-
-    /* Menu */
     .menu-list{grid-template-columns:1fr;gap:0}
     .menu-tabs{flex-direction:column}
-    .tab{border-right:none;border-bottom:1px solid var(--line-beige);justify-content:flex-start;padding:14px 18px;min-height:48px}
-
-    /* Atmosphere */
+    .tab{border-right:none;border-bottom:1px solid var(--line-beige);justify-content:flex-start;padding:14px 18px}
     .atmos-grid{grid-template-columns:1fr}
     .atmos-tile{border-right:none;border-bottom:1px solid var(--line-gold);min-height:280px}
     .atmos-tile:last-child{border-bottom:none}
-
-    /* Season */
     .season-grid{grid-template-columns:1fr}
     .season-card{border-right:none;border-bottom:1px solid var(--line-gold);min-height:auto}
     .season-card:last-child{border-bottom:none}
     .season-extras{grid-template-columns:1fr}
     .season-extra{border-right:none;border-bottom:1px solid var(--line-gold)}
     .season-extra:last-child{border-bottom:none}
-
-    /* Contacts */
     .contacts-grid{grid-template-columns:1fr;gap:40px}
-    .info-row{grid-template-columns:110px 1fr;gap:14px;padding:18px 0}
-
-    /* Ticker */
-    .ticker-track{font-size:24px}
-    .ticker-track span{gap:36px;padding-right:36px}
-
-    /* Footer */
+    .info-row{grid-template-columns:1fr;gap:6px;padding:18px 0}
+    .ticker-track{font-size:24px;gap:36px}
+    .ticker-track span{gap:36px}
     .foot-top{grid-template-columns:1fr 1fr;gap:32px}
     .foot-brand-name{font-size:24px}
-    .foot-bot{flex-direction:column;align-items:flex-start;gap:8px}
-
-    /* Modal */
-    .modal-bg{align-items:flex-end;padding:0}
-    .modal{max-width:100%;width:100%;max-height:90vh;border-bottom:none;border-left:none;border-right:none;padding:36px 24px 40px;border-radius:0}
-    .modal::before{inset:6px 6px 0}
+    .foot-bot{flex-direction:column;align-items:flex-start}
+    .modal{padding:36px 24px}
     .form{grid-template-columns:1fr}
-
-    /* Lunch */
-    .lunch-banner{padding:24px;flex-direction:column;align-items:flex-start}
+    .lunch-banner{padding:24px}
     .lunch-banner .lb-title{font-size:24px}
   }
-
-  @media (max-width: 640px){
-    /* Nav */
-    .nav-cta{gap:10px}
-
-    /* Hero */
-    .hero{padding:40px 0 64px}
-    .eyebrow{margin-bottom:24px}
-    .hero-actions{flex-direction:column;align-items:stretch;margin-top:40px}
-    .hero-actions .btn{width:100%;justify-content:center;min-height:52px}
-    .hero-meta{flex-direction:column;gap:20px}
-    .lede{font-size:19px;max-width:100%}
-    .hero-band{display:none} /* убираем, слишком шумно на маленьком экране */
-
-    /* Sections */
-    section{padding:64px 0}
-    .section-title{font-size:clamp(28px,7vw,44px)}
-    .wrap{padding:0 16px}
-
-    /* Menu */
-    .menu-name{font-size:18px}
-    .menu-price{font-size:16px}
-    .menu-item{padding:20px 0}
-    .menu-foot{padding:20px 16px;flex-direction:column;align-items:flex-start}
-    .menu-foot .italic{font-size:17px}
-
-    /* Info rows */
-    .info-row{grid-template-columns:1fr;gap:6px;padding:16px 0}
-    .info-label{padding-top:0}
-    .info-val{font-size:17px}
-
-    /* Footer */
+  @media (max-width: 520px){
     .foot-top{grid-template-columns:1fr}
-    .foot-brand-name{font-size:22px}
-    .foot-tag{font-size:18px}
-
-    /* Ticker */
-    .ticker-track{font-size:20px}
-    .ticker-track span{gap:28px;padding-right:28px}
-
-    /* About */
-    .about-num{font-size:48px}
-    .about-h{font-size:20px}
-
-    /* Lunch */
-    .lunch-banner{padding:20px}
+    .h1 .word2{font-size:.42em}
+    .wrap{padding:0 16px}
+    .h1{font-size:clamp(44px,11vw,72px)}
+    .section-title{font-size:clamp(30px,7vw,44px)}
+    .ticker-track{font-size:18px;gap:24px}
+    .ticker-track span{gap:24px}
+    .nav-inner{padding:12px 16px}
+    .brand-name{font-size:18px}
+    .brand-tag{font-size:9px}
+    .btn{font-size:13px;padding:12px 18px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .menu-foot{padding:20px 16px}
+    .menu-foot .italic{font-size:17px}
+    .lunch-banner{padding:18px}
     .lunch-banner .lb-title{font-size:20px}
-
-    /* Modal */
-    .modal{padding:28px 20px 36px}
-    .modal h3{font-size:28px}
-    .modal-sub{font-size:16px;margin-bottom:24px}
-    .guests-pick button{min-height:44px}
+    .modal{padding:24px 16px}
+    .about-num{font-size:48px}
   }
-
-  @media (max-width: 400px){
-    .wrap{padding:0 14px}
-    .nav-inner{padding:12px 14px}
-    .brand-name{font-size:16px}
-    .brand-tag{display:none}
-    .h1{font-size:clamp(42px,12vw,64px)}
-    .h1 .word2{font-size:.44em}
-    .btn{font-size:13px;padding:12px 16px}
-    .ticker-track{font-size:16px}
-    .ticker-track span{gap:20px;padding-right:20px}
-    .section-title{font-size:clamp(26px,8vw,38px)}
+  @media (max-width: 380px){
+    .wrap{padding:0 12px}
+    .nav-cta{gap:8px}
+    .nav-cta .btn-ghost{display:none}
   }
 </style>
 </head>
@@ -495,18 +420,16 @@
     </div>
     <div class="nav-cta">
       <a href="tel:+74812350611" class="nav-phone">8 (4812) 35·06·11</a>
-      <button type="button" class="btn btn-ghost" data-open-booking>Забронировать <span class="arrow" aria-hidden="true">→</span></button>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu" id="mobileMenu">
     <a href="#about">О нас</a>
     <a href="#menu">Меню</a>
     <a href="#contacts">Контакты</a>
     <a href="#jobs">Вакансии</a>
     <div class="mm-cta">
       <a href="tel:+74812350611" class="nav-phone">8 (4812) 35-06-11</a>
-      <button type="button" class="btn btn-primary" data-open-booking>Забронировать стол <span class="arrow" aria-hidden="true">→</span></button>
     </div>
   </div>
 </nav>
